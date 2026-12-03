@@ -1,0 +1,20 @@
+package com.example.SpringBootCore2;
+
+import org.springframework.stereotype.Component;
+
+@Component
+public class OrderService {
+
+    PaymentService paymentService;
+
+    public OrderService(PaymentService paymentService){
+        this.paymentService = paymentService;
+    }
+
+    public void PlaceOrder(){
+        paymentService.pay();
+
+        System.out.println("Order will be Deliver");
+    }
+}
+
