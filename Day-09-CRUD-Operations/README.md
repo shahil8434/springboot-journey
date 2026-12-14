@@ -1,97 +1,92 @@
-# Day 09 – Student Management System
+# Day 09 – Student CRUD Operations | Spring Boot
 
-A Student Management System built using **Java and Spring Boot** as part of my Spring Boot learning journey.
+A beginner-friendly Student Management System built using **Java and Spring Boot**. This project demonstrates how to perform CRUD (Create, Read, Update, Delete) operations using Spring Data JPA and a MySQL database.
 
-## 🚀 Project Overview
-
-This project focuses on learning how to build REST APIs using Spring Boot and perform CRUD (Create, Read, Update, Delete) operations with a database.
-
-I am developing this project step by step to understand real-world backend development.
-
-## 🛠️ Technologies Used
+## 🚀 Technologies Used
 
 - Java
 - Spring Boot
 - Spring Data JPA
+- Hibernate
 - MySQL
 - Maven
-- Postman
 - IntelliJ IDEA
+- MySQL Workbench
 
-## 📂 Project Structure
+## 📌 Features
+
+- Create a new student record.
+- Retrieve student details by ID.
+- Retrieve all student records.
+- Update existing student details.
+- Delete a student record.
+- Connect Spring Boot with a MySQL database.
+- Use Spring Data JPA repositories for database operations.
+
+## 🏗️ Project Structure
 
 ```text
-Day-09-CRUD-Operations/
+Day-09-CRUD-Operations
 │
-├── src/
-│   ├── main/
-│   │   ├── java/com/example/crudSpringBootDemo/
-│   │   │   ├── controller/
-│   │   │   │   └── StudentController.java
-│   │   │   ├── entity/
-│   │   │   │   └── Student.java
-│   │   │   ├── repository/
-│   │   │   │   └── StudentRepository.java
-│   │   │   ├── service/
-│   │   │   │   └── StudentService.java
-│   │   │   └── CrudSpringBootDemoApplication.java
+├── src
+│   ├── main
+│   │   ├── java
+│   │   │   └── com.example.crudSpringBootDemo
+│   │   │       ├── controller
+│   │   │       │   └── StudentController.java
+│   │   │       ├── service
+│   │   │       │   └── StudentService.java
+│   │   │       ├── repository
+│   │   │       │   └── StudentRepository.java
+│   │   │       ├── entity
+│   │   │       │   └── Student.java
+│   │   │       └── CrudSpringBootDemoApplication.java
 │   │   │
-│   │   └── resources/
+│   │   └── resources
 │   │       └── application.properties
 │   │
-│   └── test/
+│   └── test
 │
 ├── pom.xml
 └── README.md
 ```
 
-## ✅ Features
+## 🗄️ Database Configuration
 
-- [x] Create Student API
-- [ ] Get All Students
-- [ ] Get Student By ID
-- [ ] Update Student
-- [ ] Delete Student
-- [ ] MySQL Database Integration
-- [ ] Postman API Testing
+This project uses MySQL as its database.
 
-## 🏗️ Application Architecture
+Create a database in MySQL Workbench:
 
-```text
-Client (Postman)
-      |
-      v
-Controller Layer
-      |
-      v
-Service Layer
-      |
-      v
-Repository Layer
-      |
-      v
-MySQL Database
+```sql
+CREATE DATABASE student_crud_db;
 ```
 
-## ▶️ How to Run
+Configure `application.properties`:
 
-1. Clone this repository.
-2. Open the `Day-09-CRUD-Operations` folder in IntelliJ IDEA.
-3. Configure your MySQL database connection.
-4. Update the database credentials using your local environment variables.
-5. Run `CrudSpringBootDemoApplication.java`.
-6. Test the REST APIs using Postman.
+```properties
+spring.application.name=crudSpringBootDemo
 
-## 📌 Project Status
+spring.datasource.url=jdbc:mysql://localhost:3306/student_crud_db
+spring.datasource.username=root
+spring.datasource.password=${DB_PASSWORD}
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
 
-🚧 **Work in Progress**
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+```
 
-I am continuously improving this project by implementing new CRUD operations and learning Spring Boot concepts.
+**Important:** Set `DB_PASSWORD` as an environment variable in your IntelliJ Run Configuration. Never upload your actual database password to GitHub.
 
-## 🎯 Learning Objectives
+## ⚙️ How to Run the Project
 
-- Understanding REST API development.
-- Learning Controller, Service and Repository layers.
-- Understanding Spring Data JPA.
-- Connecting Spring Boot with MySQL.
-- Testing
+1. Clone the repository.
+2. Open the project in IntelliJ IDEA.
+3. Create the MySQL database `student_crud_db`.
+4. Configure your `DB_PASSWORD` environment variable.
+5. Make sure MySQL Server is running.
+6. Run the Spring Boot application.
+
+The application will start at:
+
+```text
