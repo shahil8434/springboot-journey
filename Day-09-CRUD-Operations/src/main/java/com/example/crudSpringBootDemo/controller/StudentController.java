@@ -6,6 +6,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/students")
 public class StudentController {
@@ -20,16 +22,64 @@ public class StudentController {
     @PostMapping("create")
     public ResponseEntity<Student> createStudent(@RequestBody Student student){
 
-        System.out.println("Inside Controller");
-
          Student createStudent = studentService.createStudent(student);
 
-        System.out.println("Exiting Controller");
          return ResponseEntity.status(HttpStatus.CREATED).body(createStudent);
     }
-    //Read
 
+
+    //GET
+    @GetMapping("/get/{id}")
+    public ResponseEntity<Student> getStudent(@PathVariable Long id){
+
+            Student studentResp = studentService.getStudent(id);
+
+            if(studentResp == null){
+                return ResponseEntity.notFound().build();
+            }
+
+            return ResponseEntity.status(HttpStatus.OK).body(studentResp);
+
+    }
+
+    //GETALL
+    @GetMapping("/getAll")
+    public ResponseEntity<List<Student>> getAllStudent(){
+
+        List<Student> studentsList = studentService.getAllStudent();
+
+        if(studentsList.isEmpty()){
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.status(HttpStatus.OK).body(studentsList);
+
+    }
     //Update
 
+    @PutMapping("/update/{id}")
+    public ResponseEntity<Student> updateStudent(@PathVariable Long id, @RequestBody Student studentReq){
+
+        Student studentResp = studentService.updateStudent(id, studentReq);
+
+        if(studentResp == null){
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.status(HttpStatus.OK).body(studentResp);
+
+    }
+
     //Delete
+
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<String> deleteStudent(@PathVariable Long id){
+            boolean    isDeleted = studentService.deleteStudent(id);
+
+            if (!isDeleted){
+                return ResponseEntity.notFound().build();
+            }
+
+            return ResponseEntity.ok("Record Deleted");
+    }
 }
