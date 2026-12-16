@@ -1,92 +1,81 @@
-# Day 09 – Student CRUD Operations | Spring Boot
+# Day 09 – Student Management System (CRUD Operations)
 
-A beginner-friendly Student Management System built using **Java and Spring Boot**. This project demonstrates how to perform CRUD (Create, Read, Update, Delete) operations using Spring Data JPA and a MySQL database.
+## 📌 Project Overview
 
-## 🚀 Technologies Used
+This project is part of my Spring Boot learning journey. I am building a Student Management System using Spring Boot and Java to understand how REST APIs work and how different application layers communicate with each other.
+
+## 🛠️ Technologies Used
 
 - Java
 - Spring Boot
 - Spring Data JPA
-- Hibernate
+- Spring Web
 - MySQL
 - Maven
 - IntelliJ IDEA
-- MySQL Workbench
+- Git & GitHub
 
-## 📌 Features
-
-- Create a new student record.
-- Retrieve student details by ID.
-- Retrieve all student records.
-- Update existing student details.
-- Delete a student record.
-- Connect Spring Boot with a MySQL database.
-- Use Spring Data JPA repositories for database operations.
-
-## 🏗️ Project Structure
+## 📂 Project Structure
 
 ```text
-Day-09-CRUD-Operations
+src/main/java/com/example/crudSpringBootDemo/
 │
-├── src
-│   ├── main
-│   │   ├── java
-│   │   │   └── com.example.crudSpringBootDemo
-│   │   │       ├── controller
-│   │   │       │   └── StudentController.java
-│   │   │       ├── service
-│   │   │       │   └── StudentService.java
-│   │   │       ├── repository
-│   │   │       │   └── StudentRepository.java
-│   │   │       ├── entity
-│   │   │       │   └── Student.java
-│   │   │       └── CrudSpringBootDemoApplication.java
-│   │   │
-│   │   └── resources
-│   │       └── application.properties
-│   │
-│   └── test
+├── controller/
+│   └── StudentController.java
 │
-├── pom.xml
-└── README.md
+├── entity/
+│   └── Student.java
+│
+├── repository/
+│   └── StudentRepository.java
+│
+├── service/
+│   └── StudentService.java
+│
+└── CrudSpringBootDemoApplication.java
 ```
 
-## 🗄️ Database Configuration
+## 🏗️ Application Architecture
 
-This project uses MySQL as its database.
+The project follows a layered architecture:
 
-Create a database in MySQL Workbench:
+1. **Controller Layer:** Handles incoming HTTP requests.
+2. **Service Layer:** Contains business logic.
+3. **Repository Layer:** Communicates with the database.
+4. **Entity Layer:** Represents the Student database table.
 
-```sql
-CREATE DATABASE student_crud_db;
-```
+## 🗄️ Database
 
-Configure `application.properties`:
+- Database: MySQL
+- ORM: Spring Data JPA / Hibernate
+- Database connection configured through `application.properties`.
 
-```properties
-spring.application.name=crudSpringBootDemo
+## 🎯 Learning Objectives
 
-spring.datasource.url=jdbc:mysql://localhost:3306/student_crud_db
-spring.datasource.username=root
-spring.datasource.password=${DB_PASSWORD}
-spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+- Understanding Spring Boot project structure.
+- Creating REST APIs.
+- Understanding `@RestController` and `@RequestBody`.
+- Implementing Controller, Service and Repository layers.
+- Connecting Spring Boot with MySQL.
+- Understanding JPA and Hibernate.
+- Practising Git and GitHub version control.
 
-spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
-spring.jpa.properties.hibernate.format_sql=true
-```
+## 🚀 Future Improvements
 
-**Important:** Set `DB_PASSWORD` as an environment variable in your IntelliJ Run Configuration. Never upload your actual database password to GitHub.
+- Complete Create, Read, Update and Delete operations.
+- Test REST APIs using Postman.
+- Improve exception handling.
+- Add validation.
+- Improve project documentation.
 
-## ⚙️ How to Run the Project
+## 👨‍💻 Author
 
-1. Clone the repository.
-2. Open the project in IntelliJ IDEA.
-3. Create the MySQL database `student_crud_db`.
-4. Configure your `DB_PASSWORD` environment variable.
-5. Make sure MySQL Server is running.
-6. Run the Spring Boot application.
+**Shahil Kumar**
 
-The application will start at:
+B.Tech Computer Science & Engineering
 
-```text
+GitHub: [shahil8434](https://github.com/shahil8434)
+
+---
+
+*Part of my Spring Boot Learning Journey – Day 09.*
